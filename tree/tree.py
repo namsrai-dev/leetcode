@@ -1,6 +1,6 @@
 
 from collections import deque
-from typing import Optional
+from typing import List, Optional
 
 
 class Node:
@@ -46,7 +46,29 @@ class Solution:
         else:
             return self.lowestCommonAncestor(root.right, p, q)
 
-    
+
+    def levelOrder(self, root: Optional[Node]) -> List[List[int]]:
+        res = []
+        if not root:
+            return res
+        queue = deque([[root, 0]])
+
+        while queue:
+            arr = queue.popleft()
+            # print("arr",arr)
+            node = arr[0]
+            level = arr[1]
+            if len(res) < level + 1:
+                res.append([])
+            res[level].append(node.val)
+            if node.left:
+                queue.append([node.left, level+1])
+            if node.right:
+                queue.append([node.right, level+1])
+
+        return res
+
+
     def isSameTree(self, p: Optional[Node], q: Optional[Node]) -> bool:
         if not p and not q:
             return True
