@@ -28,7 +28,28 @@ class Solution:
 
         return dfs(root)[0]
 
+    def lowestCommonAncestor(self, root: Node, p: Node, q: Node) -> Node:
+        queue = deque([root])
+        print(queue)
+        res = None
 
+        while queue:
+            node = queue.popleft()
+            if self.hasContain(node, p, q):
+                res = node
+                # if not res:
+                #     res = node
+                # elif res.val > node.val:
+                #     res = node
+
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+
+        return res
+
+    
     def isSameTree(self, p: Optional[Node], q: Optional[Node]) -> bool:
         if not p and not q:
             return True
