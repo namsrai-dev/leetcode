@@ -170,6 +170,24 @@ class Solution:
         for line in build(root)[0]:
             print(line.rstrip())
 
+
+    def isValidBST(self, root: Optional[Node]) -> bool:
+        if not root:
+            return True
+
+        def dfs(root: Optional[Node], max_val, min_val):
+            if not root:
+                return True
+            print("rootval", root.val, max_val, min_val)
+            if root.val >= max_val or root.val <= min_val:
+                print("case of false",root.val)
+                return False
+
+            return dfs(root.left, root.val, min_val) and dfs(root.right, max_val, root.val)
+
+        return dfs(root, float('inf'), float('-inf'))
+
+
 sol = Solution()
 root = sol.build_tree([1,2,3,None,None,4])
 root2 = sol.build_tree([1,2,3,4,None,None,5,6,None,None,7])
@@ -194,3 +212,11 @@ print(sol.isSameTree(root, root))
 print(sol.isSameTree(root2, root3))
 print(sol.isSameTree(root, root3))
 print(sol.isSameTree(root3, root3))
+print()
+print("="*50)
+print()
+
+root4 = sol.build_tree([20, 10, 40, 5, 12, 30, 50, 1, 9, None, 18, None, None, 45, 65])
+root5 = sol.build_tree([20, 10, 40, 5, 12, 30, 50, 1, 11, None, 18, None, None, 35, 65])
+print("is valid first tree",sol.isValidBST(root4))
+print("is valid second tree",sol.isValidBST(root5))
