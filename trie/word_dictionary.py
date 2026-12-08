@@ -23,14 +23,32 @@ class WordDictionary:
 
     def search(self, word: str) -> bool:
         temp = self.root
-
+        arr = [self.root.children]
         for idx, i in enumerate(word):
-            if not i in temp.children:
+            res = False
+            temp_arr = []
+            for child in arr:
+                print("i ", i,child)
+                if i == "." or i in child:
+                    temp_arr.append(child.children)
+                    res = True
+                # elif i in child:
+                #     res = True
+                #     temp_arr.append(child.children)
+            arr = temp_arr
+            if not res:
                 return False
+            
+        return True
 
-            if idx == len(word) - 1 and not temp.is_end:
-                return False
-            temp = temp.children[i]
+        # print("children", children)
+        # for idx, i in enumerate(word):
+        #     if not i in temp.children:
+        #         return False
+
+        #     if idx == len(word) - 1 and not temp.is_end:
+        #         return False
+        #     temp = temp.children[i]
 
         return True
 
