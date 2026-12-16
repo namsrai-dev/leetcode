@@ -142,5 +142,5 @@ class Solution:
 sol = Solution()
 # print(sol.solveNQueens(4))
 print(sol.solveNQueens(1))
-# print(sol.solveNQueens(2))
-# print(sol.solveNQueens(3))
+print(sol.solveNQueens(2))
+print(sol.solveNQueens(3))
