@@ -62,6 +62,9 @@ class Twitter:
             self.users[userId]["tweets"].append([self.tweetCnt,tweetId])
         self.tweetCnt += 1
 
+    # O(1)
+    # O(n)
+
     def getNewsFeed(self, userId: int) -> List[int]:
         tweets = []
         res = []
